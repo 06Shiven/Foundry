@@ -1,0 +1,51 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Foundry / Operations lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f3;color:#162e3a;font:14px Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,.bar,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#122d39;color:white;padding:15px 5%}header strong{font-size:22px;letter-spacing:-1px}header span{color:#a3bec7}i{background:repeating-linear-gradient(115deg,#ff9743 0 6px,transparent 6px 10px);width:32px;height:24px}main{width:92%;max-width:1420px;margin:auto;padding:24px 0}h1,h2{margin:0;letter-spacing:-.6px}h1{font-size:27px}h2{font-size:18px}.push{margin-left:auto}
+button,select{border:1px solid #ccd7da;background:white;padding:9px 13px;border-radius:7px;color:inherit;cursor:pointer;font:600 13px Arial}button:hover,select:hover{border-color:#13867f;background:#e7f7f3}button:disabled{opacity:.4;cursor:default}.primary{background:#166760;color:white;border-color:transparent}.primary:hover{background:#15514f}#stop{color:#b3332d;background:#fff2ed;border-color:#ecc5bc}#timer{font:15px monospace;color:white}
+.metrics,.grid{display:grid;gap:16px;margin-top:18px}.metrics{grid-template-columns:repeat(5,1fr)}.grid{grid-template-columns:1.15fr 1fr}
+article,.metrics>div{background:white;border-radius:12px;border:1px solid #d7e0e3;overflow:hidden;min-width:0}.metrics>div{padding:17px 20px}.metrics b{display:block;font-size:29px;margin-top:6px;letter-spacing:-1px}small,.small{color:#58717d;font-size:13px}.bar{padding:17px 19px}.tag{font:600 12px monospace;color:#087369;background:#e1f6ed;padding:6px 10px;border-radius:6px}.warn{background:#ffecdf;color:#a5410e}
+.stage{background-color:#f2f7f8;background-image:radial-gradient(#ccdce0 .8px,transparent .9px);background-size:14px 14px;border-block:1px solid #e0e9eb;height:300px;display:grid;place-items:center}svg{display:block;width:100%;height:100%;max-height:300px}svg text{font:bold 13px monospace;fill:#415c68}#map{height:94%;max-width:96%;aspect-ratio:15/9;display:grid;grid-template-columns:repeat(15,1fr);gap:2px;grid-template-rows:repeat(9,1fr)}
+#map button{padding:0;border-radius:3px;border:none;background:#fff;color:#66808c;font:bold 12px monospace;opacity:1}#map .rack{background:repeating-linear-gradient(0deg,#415d6c 0 5px,#547384 5px 7px);border:2px solid #344c5a}#map .bay{background:#caeae6;color:#09645d}#map .path{background:#a6e4db;color:#00796c}#map .block{background:#fbc3aa;color:#ab421c}#map .bot{background:#ff903d;color:#182d33;box-shadow:0 0 0 2px #a75824;border-radius:25%}#map button:enabled:hover{outline:2px solid #e77d36}
+.row,nav{padding:13px 18px;border-bottom:1px solid #ebf0f2;min-height:56px}.row{justify-content:space-between}nav{border:0}input{accent-color:#09776d;width:110px}#events{height:162px;overflow:auto;padding:0 18px 12px}#events div{padding:8px 0;border-top:1px solid #edf1f3}time{font:12px monospace;color:#60808b;margin-right:16px}#chart{height:130px;padding:0 18px}details{margin:16px 0;line-height:1.65}summary{cursor:pointer;font-weight:bold}#notice{color:#a34221;font-weight:bold;margin-top:10px}
+@media(max-width:940px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,1fr)}.metrics>div{padding:11px}.metrics b{font-size:22px}.stage{height:min(60vw,300px)}#map{height:auto;width:min(96%,470px)}.metrics,.grid{gap:8px}.push{margin-left:0}header span{display:none}header #timer{display:block;margin-left:auto}h1{width:100%}.bar{justify-content:space-between}nav, .row{padding:12px}button,select{padding:9px}.metrics small{font-size:12px}}
+table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:12px 18px;border-top:1px solid #dee8eb;text-align:right}th{color:#486779;background:#f4f8f9}td:first-child,th:first-child{text-align:left}#map{min-width:0;min-height:0}.stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#map{width:min(96%,470px);height:auto;max-height:100%}
+#notice:empty{margin-top:0}
+#map .bot{font-size:15px}
+#pct{display:inline-block;min-width:36px}
+#timer{white-space:nowrap}
+@media(max-width:520px){#line text{font-size:17px}#line #count{font-size:14px}#map{gap:1px}.bar{padding:12px}.bar h2{font-size:16px}#map button{font-size:10px}#map .bot{font-size:12px}.row,nav{gap:8px}#metrics b{font-size:20px}.metrics>div{padding:9px}#timer{font-size:13px}}
+a{color:#086d65;font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+#logic{scroll-margin-top:10px}.scroll{overflow:auto;background:#f6fafb}
+#rungs{min-width:760px;max-width:1080px;height:auto;max-height:none;margin:auto}
+#rungs text{font-size:15px}#rungs .bit{font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:12px 24px;padding:12px 20px;border-top:1px solid #ebf0f2;color:#506676;font:13px monospace}.key b{color:#02776b}
+@media(max-width:760px){.key:after{content:"Swipe across to see outputs →"}}
+</style>
+<header><i></i><strong>Foundry</strong><span> / &nbsp; Operations lab</span><span class=push id=timer></span></header>
+<main id=controls><div class=bar style="padding:0"><h1>Plant overview</h1><a href="#logic" id=jump>Ladder logic ↓</a><small class=push>Simulation speed</small><select id=speed aria-label="Simulation speed"><option value="1">1×</option><option selected value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select><button id=pause>Pause</button><button id=reset>Restart</button><button id=stop>■ Emergency stop</button></div>
+<div id=notice role=status></div><div class=metrics id=metrics></div>
+<div class=grid><article><div class=bar><h2>Billet line</h2><small>01</small><span class="push tag" id=status></span></div>
+<div class=stage><svg viewBox="0 0 620 280" id=line></svg></div>
+<div class=row><b id=phase></b><small id=buffer></small><label class=small>Feed <input type=range min=25 max=100 step=5 value=100 id=feed> <output id=pct></output></label></div>
+<nav><select id=mode aria-label="Line mode"><option>Automatic</option><option>Manual</option></select><button id=jog>Finish cycle</button><select id=fault aria-label="Fault type"><option>Conveyor jam</option><option>Vision offline</option><option>Drive trip</option></select><button id=inject>Inject fault</button></nav></article>
+<article><div class=bar><h2>Warehouse</h2><small>AMR–01</small><span class="push tag" id=state></span></div>
+<div class=stage><div id=map></div></div>
+<div class=row><b id=cargo></b><small id=travel></small><small id=stored></small></div>
+<nav><button id=hold>Hold robot</button><button id=clear>Clear blocks</button><small>Tap an aisle to block or reopen it.</small></nav></article>
+<article id=logic style="grid-column:1/-1">
+<div class=bar><h2>Ladder logic</h2><span class=tag id=monitor></span><small>Read-only · Simulated controls</small><button class=push id=collapse aria-expanded=true aria-controls=diagram>Hide logic</button></div>
+<div id=diagram>
+<div class=key><b>━━ Energized</b><span>─| |─ True when 1</span><span>─|/|─ True when 0</span><span>─( )─ Output</span></div>
+<div class=scroll tabindex=0 aria-label="Live ladder diagram"><svg id=rungs viewBox="0 0 960 490" role=img aria-label="Live control rungs"></svg></div>
+<div class=bar><small id=explain></small><a href="#controls" class=push>↑ Plant controls</a></div>
+</div></article>
+<article><div class=bar><h2>Drive temperature</h2><small>Last 120 s</small><b class=push id=temp></b></div><svg id=chart viewBox="0 0 520 130"></svg></article>
+<article><div class=bar><h2>Event log</h2><button id=export class=push>↓ Telemetry CSV</button><button id=logs>↓ Events</button></div><div id=events></div></article></div>
+<article style="margin-top:16px"><div class=bar><h2>Shift comparison</h2><small>Four independent 8-hour simulations</small><button id=compare class="primary push">Run comparison</button></div><div id=report style="overflow:auto"></div></article>
+<details><summary>How to run an experiment</summary>
+<p>This synthetic aluminum line starts with a 105-second warm-up. A billet takes 20 simulated seconds at full feed. The scanner rejects about 6% over long runs. Accepted billets wait at D for the orange robot, which delivers to A, B and C in rotation. Teal dots show its shortest available route.</p>
+<p>Block the centre aisle ahead of the robot to force a detour. Block all three exits at D to stop deliveries. Four waiting billets stop the line. Reopen an exit to recover. Try a line fault to let the warehouse drain, or switch to manual to finish one cycle at a time. Emergency stop freezes both machines until released and resumed.</p>
+<p>Overall equipment effectiveness (OEE) = accepted billets × 20 seconds ÷ elapsed simulation time. Partial cycles cause temporary dips. CSV exports include the warm-up. Restart clears the current session. This model has no connection to real equipment.</p></details></main>
+<script src="model.js"></script><script src="ui.js"></script></html>

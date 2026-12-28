@@ -1,0 +1,5 @@
+scenario,accepted,rejected,stored,idle_s,travel_m,oee_percent
+Baseline,1379,61,1378,0,45936,95.76
+Aisle 67 closed,1379,61,1377,0,53244,95.76
+Dock blocked 10 min,1353,61,1352,519,45066,93.96
+Drive trip 10 min,1349,61,1348,600,44936,93.68
